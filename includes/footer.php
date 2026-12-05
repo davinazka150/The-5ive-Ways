@@ -21,5 +21,8 @@
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script src="assets/js/app.js"></script>
+<?php foreach ((array)($extraJs ?? []) as $js): ?>
+<script src="<?= htmlspecialchars($js) ?>"></script>
+<?php endforeach; ?>
 </body>
 </html>

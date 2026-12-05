@@ -29,7 +29,9 @@ if (!RM && 'IntersectionObserver' in window) {
         });
     }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
-    const RV = '#app .card,#app .wc,#app .hero-row,#app .filters,#app .pd>*,#app .cw>*,#app .wl,#app .grid2>*,#app .head>.cap,#app .cta .pill,#app .cta .cap,footer .fgrid>*';
+    // Halaman dengan class no-reveal (mis. catalog) punya animasi sendiri, reveal konten dilewati
+    const NO_RV = document.body.classList.contains('no-reveal');
+    const RV = (NO_RV ? '' : '#app .card,#app .wc,#app .hero-row,#app .filters,#app .pd>*,#app .cw>*,#app .wl,#app .grid2>*,#app .head>.cap,#app .cta .pill,#app .cta .cap,') + 'footer .fgrid>*';
     document.querySelectorAll(RV).forEach((el, i) => {
         el.style.setProperty('--rd', (Math.min(i % 5, 5) * 0.08) + 's');
         el.classList.add('rv');

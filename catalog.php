@@ -26,6 +26,7 @@ $products =$stmt->fetchAll();
 
 require 'includes/header.php';
 ?>
+<script>document.body.classList.add('gl-page','no-reveal');</script>
 
 <div class="page wrap">
     <div class="head">
@@ -49,7 +50,7 @@ require 'includes/header.php';
         <?php endforeach; ?>
     </div>
 
-    <div class="grid4" id="cg" style="padding-bottom:110px">
+    <div class="cgrid" id="cg" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:110px">
         <?php if ($products): ?>
             <?php foreach ($products as$p): ?>
                 <a class="card" href="product.php?id=<?= $p['id'] ?>">
@@ -70,5 +71,7 @@ require 'includes/header.php';
         <?php endif; ?>
     </div>
 </div>
+
+<script src="assets/js/catalog-warp.js"></script>
 
 <?php require 'includes/footer.php'; ?>
