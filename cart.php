@@ -52,7 +52,10 @@ $total = $subtotal + $shipping;
 require 'includes/header.php';
 ?>
 
-<div class="page wrap" style="padding-bottom:110px">
+<div class="page wrap" style="padding-top:175px;padding-bottom:110px">
+    <div style="position:relative">
+        <a class="back cap" href="catalog.php" style="position:absolute; top:-36px; left:0; margin:0">← Back</a>
+    </div>
     <h1 class="big">Cart</h1>
 
     <?php if ($lines): ?>

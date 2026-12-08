@@ -100,11 +100,6 @@
     return it;
   });
 
-  /* ---------- glow yang ngikutin kursor ---------- */
-  var glow = document.createElement('div');
-  glow.className = 'glow';
-  body.appendChild(glow);
-
   /* ---------- WebGL: tiap gambar = mesh yang di-bend di vertex shader ---------- */
   var cv = document.createElement('canvas');
   cv.id = 'gl';
@@ -340,7 +335,6 @@
 
   /* ---------- loop: jalan cuma saat ada gerakan ---------- */
   var raf = 0, last = scrollY, vel = 0;
-  var mx = 0, my = 0, gx = 0, gy = 0, glowOn = false;
 
   function frame() {
     raf = 0;
@@ -350,14 +344,11 @@
     if (dy === 0 && Math.abs(vel) < 0.05) vel = 0;
     var k = Math.max(-1, Math.min(1, vel / 50));
 
-    gx += (mx - gx) * 0.12; gy += (my - gy) * 0.12;
-    glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
-
     draw(k);
     letters(vel);
     if (Math.abs(vel) > 10) scrambleVisible();
 
-    if (vel !== 0 || dy !== 0 || Math.abs(mx - gx) > 0.5 || Math.abs(my - gy) > 0.5) {
+    if (vel !== 0 || dy !== 0) {
       raf = requestAnimationFrame(frame);
     }
   }
@@ -374,14 +365,5 @@
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', resize);
   addEventListener('pageshow', kick);
-  addEventListener('mousemove', function (e) {
-    mx = e.clientX; my = e.clientY;
-    if (!glowOn) { gx = mx; gy = my; glowOn = true; glow.classList.add('on'); }
-    kick();
-  }, { passive: true });
-  document.documentElement.addEventListener('mouseleave', function () {
-    glowOn = false; glow.classList.remove('on');
-  });
-
   resize();
 })();

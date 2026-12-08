@@ -38,9 +38,10 @@ $ordStmt = $pdo->prepare("SELECT * FROM orders WHERE user_id = ? ORDER BY create
 $ordStmt->execute([$u['id']]);
 $myOrders = $ordStmt->fetchAll();
 
+// Hitung total poin user dari order yang selesai
 $points = 0;
 foreach ($myOrders as $o) {
-    if ($o['status'] === 'Completed') {
+    if (strtolower($o['status']) === 'selesai') {
         $points += (int)$o['points_earned'];
     }
 }

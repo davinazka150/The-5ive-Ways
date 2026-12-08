@@ -16,8 +16,8 @@ if ($way !== '') {$sql .= " AND way = ?";
     $params[] =$way;
 }
 if ($q !== '') {$sql .= " AND (name LIKE ? OR way LIKE ?)";
-    $params[] = "\%$q%";
-    $params[] = "\%$q%";
+    $params[] = "%$q%";
+    $params[] = "%$q%";
 }
 
 $stmt = $pdo->prepare($sql);

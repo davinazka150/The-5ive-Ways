@@ -26,7 +26,7 @@ if ($code !== '' &&$email !== '') {
     }
 }
 
-$stages = [ ['Paid',       'Payment received'], ['Processing', 'Packing your order'], ['Shipped',    'On its way to you'], ['Completed',  'Delivered'], ];$stageIndex = 0;
+$stages = [ ['Paid',       'Payment received'], ['Processing', 'Packing your order'], ['Shipped',    'On its way to you'], ['Completed',  'Delivered'], ];
 $stageIndex = 0;
 if ($order) {
     $statusMap = [
@@ -41,14 +41,6 @@ if ($order) {
     ];
     $stLower = strtolower(trim($order['status'] ?? ''));
     $stageIndex = $statusMap[$stLower] ?? 0;
-}
-if ($order) {
-    foreach ($stages as $idx =>$s) {
-        if ($s[0] ===$order['status']) {
-            $stageIndex =$idx;
-            break;
-        }
-    }
 }
 
 require 'includes/header.php';

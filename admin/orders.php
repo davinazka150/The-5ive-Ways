@@ -28,7 +28,10 @@ $orderDetail = null;
 $orderItems = [];
 if ($orderId > 0) {
     $stmt = $pdo->prepare("
-        SELECT o.*, u.name AS customer_name, u.email AS customer_email, u.phone AS customer_phone
+        SELECT o.*, 
+            COALESCE(o.customer_name, u.name) AS customer_name, 
+            COALESCE(o.customer_email, u.email) AS customer_email, 
+            COALESCE(o.customer_phone, u.phone) AS customer_phone
         FROM orders o
         LEFT JOIN users u ON o.user_id = u.id
         WHERE o.id = ?
@@ -72,7 +75,7 @@ if ($statusFilter !== 'semua' && isset($counts[$statusFilter])) {
 }
 
 if ($search !== '') {
-    $where[] = "(o.order_code LIKE ? OR u.name LIKE ? OR u.email LIKE ?)";
+    $where[] = "(o.order_code LIKE ? OR COALESCE(o.customer_name, u.name) LIKE ? OR COALESCE(o.customer_email, u.email) LIKE ?)";
     $like = "%$search%";
     $params[] = $like;
     $params[] = $like;
@@ -80,7 +83,9 @@ if ($search !== '') {
 }
 
 $sql = "
-    SELECT o.*, u.name AS customer_name, u.email AS customer_email
+    SELECT o.*, 
+       COALESCE(o.customer_name, u.name) AS customer_name, 
+       COALESCE(o.customer_email, u.email) AS customer_email
     FROM orders o
     LEFT JOIN users u ON o.user_id = u.id
 ";
@@ -185,9 +190,9 @@ $orders = $stmtList->fetchAll(PDO::FETCH_ASSOC);
                     <p style="margin:0 0 6px;"><strong><?= htmlspecialchars($orderDetail['customer_name'] ?? 'Guest') ?></strong></p>
                     <p style="margin:0 0 6px; color:var(--muted); font-size:14px;"><?= htmlspecialchars($orderDetail['customer_email'] ?? '-') ?></p>
                     <p style="margin:0 0 12px; color:var(--muted); font-size:14px;"><?= htmlspecialchars($orderDetail['customer_phone'] ?? '-') ?></p>
-                    <?php if (!empty($orderDetail['shipping_address'])): ?>
+                    <?php if (!empty($orderDetail['address'])): ?>
                         <div style="font-size:13px; color:#444; background:#FAF7F0; padding:12px; border-radius:12px;">
-                            <?= nl2br(htmlspecialchars($orderDetail['shipping_address'])) ?>
+                            <?= nl2br(htmlspecialchars($orderDetail['address'])) ?>
                         </div>
                     <?php endif; ?>
                 </div>

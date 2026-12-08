@@ -27,8 +27,9 @@ $stmtWay = $pdo->query("
     GROUP BY p.way
 ");
 foreach ($stmtWay->fetchAll(PDO::FETCH_ASSOC) as $row) {
-    if (isset($waySales[$row['way']])) {
-        $waySales[$row['way']] = (float)$row['total_way'];
+    $wayKey = ucfirst(strtolower(trim($row['way'])));
+    if (isset($waySales[$wayKey])) {
+        $waySales[$wayKey] = (float)$row['total_way'];
     }
 }
 $maxWaySale = max($waySales) ?: 1;
@@ -45,11 +46,13 @@ $topProducts = $pdo->query("
 
 // 7. 5 Pesanan Terbaru
 $recentOrders = $pdo->query("
-    SELECT o.id, o.order_code, o.created_at, o.total, o.status, u.name AS customer_name, u.email AS customer_email
+    SELECT o.id, o.order_code, o.created_at, o.total, o.status, 
+       COALESCE(o.customer_name, u.name) AS customer_name, 
+       COALESCE(o.customer_email, u.email) AS customer_email
     FROM orders o
     LEFT JOIN users u ON o.user_id = u.id
     ORDER BY o.created_at DESC
-    LIMIT 5
+     LIMIT 5
 ")->fetchAll(PDO::FETCH_ASSOC);
 
 function rupiah($angka) {
