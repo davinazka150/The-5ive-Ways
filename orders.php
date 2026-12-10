@@ -30,7 +30,9 @@ $stages = [ ['Paid',       'Payment received'], ['Processing', 'Packing your ord
 $stageIndex = 0;
 if ($order) {
     $statusMap = [
-        'menunggu'   => 0,
+        'menunggu'   => -1,
+        'dibatalkan' => -1,
+        'dibayar'    => 0,
         'paid'       => 0,
         'diproses'   => 1,
         'processing' => 1,
@@ -64,6 +66,13 @@ require 'includes/header.php';
             $shipping =$subtotal >= 500000 ? 0 : 25000;
         ?>
         <div class="ord">
+            <?php if (!empty($_GET['paid'])): ?>
+                <p class="note" style="background:var(--lime);margin:0 0 28px"><b>Pembayaran berhasil.</b> Terima kasih, pesanan Anda sedang kami siapkan.</p>
+            <?php elseif (strtolower($order['status']) === 'menunggu'): ?>
+                <p class="note" style="background:#FFF3CD;margin:0 0 28px"><b>Menunggu pembayaran.</b> <a href="payment.php?code=<?= urlencode($order['order_code']) ?>&email=<?= urlencode($order['customer_email']) ?>" style="text-decoration:underline">Lihat instruksi &amp; bayar sekarang</a></p>
+            <?php elseif (strtolower($order['status']) === 'dibatalkan'): ?>
+                <p class="note" style="background:#F8D7DA;margin:0 0 28px"><b>Pesanan dibatalkan.</b></p>
+            <?php endif; ?>
             <div class="top">
                 <div>
                     <div class="cap">Order code</div>

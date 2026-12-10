@@ -37,6 +37,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone   = trim($_POST['p'] ?? '');
     $addr    = trim($_POST['a'] ?? '') . ', ' . trim($_POST['c'] ?? '') . ' ' . trim($_POST['z'] ?? '');
     $payment = $_POST['m'] ?? 'Bank transfer';
+    if (!in_array($payment, ['Bank transfer', 'E-wallet'], true)) {
+        $payment = 'Bank transfer';
+    }
     if ($name === '' || $email === '' || $phone === '' || trim($_POST['a'] ?? '') === '') {
         $error = 'Semua data pengiriman wajib diisi.';
     } else {
@@ -58,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             // 2. Simpan data order
-            $insOrder = $pdo->prepare("INSERT INTO orders (order_code, user_id, customer_name, customer_email, customer_phone, address, payment_method, total, points_earned) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            $insOrder = $pdo->prepare("INSERT INTO orders (order_code, user_id, customer_name, customer_email, customer_phone, address, payment_method, total, points_earned, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'menunggu')");
             $insOrder->execute([
                 $orderCode,
                 $user['id'] ?? null,
@@ -85,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->commit();
             $_SESSION['cart'] = [];
             $_SESSION['last_order'] = $orderCode;
-            header("Location: orders.php?code=" . urlencode($orderCode) . "&email=" . urlencode($email));
+            header("Location: payment.php?code=" . urlencode($orderCode) . "&email=" . urlencode($email));
             exit;
         } catch (Exception $e) {
             $pdo->rollBack();
@@ -122,7 +125,7 @@ require 'includes/header.php';
             <label>Postal code<input name="z" required inputmode="numeric" pattern="[0-9]{5}" title="5 digits" value="<?= $user ? htmlspecialchars($user['zip'] ?? '') : '' ?>"></label>
             <fieldset>
                 <legend>Payment</legend>
-                <?php foreach (['Bank transfer', 'E-wallet', 'Cash on delivery'] as $i => $m): ?>
+                <?php foreach (['Bank transfer', 'E-wallet'] as $i => $m): ?>
                     <label class="rad"><input type="radio" name="m" value="<?= $m ?>" <?= $i === 0 ? 'checked' : '' ?>><?= $m ?></label>
                 <?php endforeach; ?>
             </fieldset>
@@ -140,8 +143,8 @@ require 'includes/header.php';
                 <div><span>Shipping</span><span><?= $shipping ? rp($shipping) : 'Free' ?></span></div>
                 <div class="tot"><span>Total</span><span><?= rp($total) ?></span></div>
             </div>
-            <button class="pill dk" style="margin-top:24px" type="submit">Place order <i></i></button>
-            <p class="cap" style="color:#555;margin:16px 0 0">Demo checkout. No payment is charged.</p>
+            <button class="pill dk" style="margin-top:24px" type="submit">Continue to payment <i></i></button>
+            <p class="cap" style="color:#555;margin:16px 0 0">You will receive payment instructions on the next step.</p>
         </aside>
     </form>
 </div>

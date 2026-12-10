@@ -3,7 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$host = 'localhost';
+$host = '127.0.0.1';
 $db   = 'the5iveways_db';
 $user = 'root';
 $pass = ''; // Default XAMPP kosong

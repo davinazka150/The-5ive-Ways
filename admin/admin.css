@@ -327,6 +327,7 @@ tr:last-child td { border-bottom: 0; }
 }
 
 .badge-menunggu { background: #FFF3CD; color: #856404; }
+.badge-dibayar { background: #D1ECF1; color: #0C5460; }
 .badge-diproses { background: #E2E3F3; color: #383D75; }
 .badge-dikirim { background: var(--maroon); color: #fff; }
 .badge-selesai { background: #D4EDDA; color: #155724; }

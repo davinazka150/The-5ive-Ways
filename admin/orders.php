@@ -13,7 +13,7 @@ $successMsg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     $id = (int)$_POST['order_id'];
     $newStatus = $_POST['status'] ?? 'menunggu';
-    $allowed = ['menunggu', 'diproses', 'dikirim', 'selesai', 'dibatalkan'];
+    $allowed = ['menunggu', 'dibayar', 'diproses', 'dikirim', 'selesai', 'dibatalkan'];
 
     if (in_array($newStatus, $allowed, true)) {
         $stmt = $pdo->prepare("UPDATE orders SET status = ? WHERE id = ?");
@@ -60,6 +60,7 @@ $search = trim($_GET['q'] ?? '');
 $counts = [
     'semua' => $pdo->query("SELECT COUNT(*) FROM orders")->fetchColumn(),
     'menunggu' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'menunggu'")->fetchColumn(),
+    'dibayar' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'dibayar'")->fetchColumn(),
     'diproses' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'diproses'")->fetchColumn(),
     'dikirim' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'dikirim'")->fetchColumn(),
     'selesai' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'selesai'")->fetchColumn(),
@@ -203,7 +204,7 @@ $orders = $stmtList->fetchAll(PDO::FETCH_ASSOC);
                     <form method="POST" class="status-form">
                         <input type="hidden" name="order_id" value="<?= (int)$orderDetail['id'] ?>">
                         <select name="status">
-                            <?php foreach (['menunggu', 'diproses', 'dikirim', 'selesai', 'dibatalkan'] as $st): ?>
+                            <?php foreach (['menunggu', 'dibayar', 'diproses', 'dikirim', 'selesai', 'dibatalkan'] as $st): ?>
                                 <option value="<?= $st ?>" <?= $orderDetail['status'] === $st ? 'selected' : '' ?>><?= ucfirst($st) ?></option>
                             <?php endforeach; ?>
                         </select>

@@ -189,3 +189,15 @@ if (!RM && matchMedia('(pointer:fine)').matches) {
         if (!rafId && Math.abs(scrollY - cur) > 1) syncScroll();
     }, { passive: true });
 }
+
+// ===== LIHAT / SEMBUNYIKAN PASSWORD =====
+document.querySelectorAll('.pw .pwt').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const input = btn.parentElement.querySelector('input');
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', show);
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        btn.classList.toggle('on', show);
+    });
+});

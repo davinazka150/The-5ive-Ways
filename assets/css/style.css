@@ -61,19 +61,19 @@ header{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:calc(28px + env(safe-area-inset-top,0px)) 48px 0;
-    pointer-events:none
+    padding:calc(12px + env(safe-area-inset-top,0px)) 48px 12px;
+    background:var(--hbg,var(--bg));
+    border-bottom:1px solid rgba(0,0,0,.14);
+    box-shadow:0 1px 0 rgba(255,255,255,.35)
 }
 
-header>*{
-    pointer-events:auto
-}
+body.sky{--hbg:var(--sky)}
 
 .logo{
     display:flex;
     align-items:center;
     gap:6px;
-    height:80px;
+    height:64px;
     line-height:1;
     color:#000
 }
@@ -85,7 +85,7 @@ header>*{
 }
 
 .logo img{
-    height:80px;
+    height:64px;
     width:auto;
     display:block
 }
@@ -250,7 +250,7 @@ footer{background:#fff;padding:70px 48px 40px}
 
 /* catalog */
 .page{
-    padding-top:150px
+    padding-top:130px
 }
 
 .filters{
@@ -399,9 +399,9 @@ legend{font-size:15px;color:#444;margin-bottom:10px;padding:0}
 #menu.open{display:flex}
 #menu a{font-size:clamp(40px,min(11vw,17vh),180px);letter-spacing:-.05em;line-height:1.05}
 #menu a:hover{color:var(--maroon)}
-#menu .x{position:absolute;right:48px;top:calc(28px + env(safe-area-inset-top,0px));background:var(--pill);color:#fff}
+#menu .x{position:absolute;right:48px;top:calc(18px + env(safe-area-inset-top,0px));background:var(--pill);color:#fff}
 @media(max-width:900px){
-header{padding:calc(20px + env(safe-area-inset-top,0px)) 20px 0}.wrap,footer,.cta,#menu{padding-left:20px;padding-right:20px}
+header{padding:calc(8px + env(safe-area-inset-top,0px)) 20px 8px}.wrap,footer,.cta,#menu{padding-left:20px;padding-right:20px}
 .pill{height:46px;padding:0 18px;font-size:14px}.logo{font-size:20px}.nav .ic{display:none}
 .hero-row,.grid2,.pd,.fgrid{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr;gap:16px}
 .wcards{grid-template-columns:1fr 1fr}.head{flex-direction:column;align-items:flex-start}.head .cap{text-align:left}
@@ -483,7 +483,7 @@ body.sky{background:var(--sky)}
 .rad input{accent-color:var(--maroon)}
 
 @media(max-width:900px){
-  .logo,.logo img{height:56px}.logo svg{width:56px;height:56px}.lt2{font-size:13px}.lt2 b{font-size:19px}.lt2 span:last-child{padding-left:18px}
+  .logo,.logo img{height:48px}.logo svg{width:56px;height:56px}.lt2{font-size:13px}.lt2 b{font-size:19px}.lt2 span:last-child{padding-left:18px}
   .meet{height:auto;aspect-ratio:1.05/1;min-height:520px}
   .meet .ph{width:13%}
   .meet .ms{width:34%}
@@ -530,3 +530,13 @@ body.sky{background:var(--sky)}
         display: none;
     }
 }
+
+
+/* ===== lihat password ===== */
+.pw{position:relative;display:block}
+.pw input{width:100%;padding-right:56px!important}
+.pwt{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:none;display:grid;place-items:center;color:#6b6c82}
+.pwt:hover{color:#000;background:var(--soft)}
+.pwt .e2{display:none}
+.pwt.on .e1{display:none}
+.pwt.on .e2{display:block}

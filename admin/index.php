@@ -8,8 +8,8 @@ $totalRevenue = $pdo->query("SELECT COALESCE(SUM(total), 0) FROM orders WHERE st
 // 2. Total Pesanan
 $totalOrders = $pdo->query("SELECT COUNT(*) FROM orders")->fetchColumn();
 
-// 3. Perlu Tindakan (menunggu atau diproses)
-$needAction = $pdo->query("SELECT COUNT(*) FROM orders WHERE status IN ('menunggu', 'diproses')")->fetchColumn();
+// 3. Perlu Tindakan (sudah dibayar atau diproses)
+$needAction = $pdo->query("SELECT COUNT(*) FROM orders WHERE status IN ('dibayar', 'diproses')")->fetchColumn();
 
 // 4. Total Member 5 Club
 $totalMembers = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'member'")->fetchColumn();
