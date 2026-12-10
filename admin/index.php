@@ -2,14 +2,14 @@
 require_once 'auth.php';
 require_once '../config/db.php'; // Sesuaikan dengan path file koneksi PDO kamu
 
-// 1. Total Pendapatan (dari pesanan yang tidak dibatalkan)
-$totalRevenue = $pdo->query("SELECT COALESCE(SUM(total), 0) FROM orders WHERE status != 'dibatalkan'")->fetchColumn();
+// 1. Total Pendapatan (hanya pesanan yang sudah dibayar)
+$totalRevenue = $pdo->query("SELECT COALESCE(SUM(total), 0) FROM orders WHERE status NOT IN ('menunggu', 'dibatalkan')")->fetchColumn();
 
 // 2. Total Pesanan
 $totalOrders = $pdo->query("SELECT COUNT(*) FROM orders")->fetchColumn();
 
-// 3. Perlu Tindakan (menunggu atau diproses)
-$needAction = $pdo->query("SELECT COUNT(*) FROM orders WHERE status IN ('menunggu', 'diproses')")->fetchColumn();
+// 3. Perlu Tindakan (sudah dibayar atau sedang diproses)
+$needAction = $pdo->query("SELECT COUNT(*) FROM orders WHERE status IN ('dibayar', 'diproses')")->fetchColumn();
 
 // 4. Total Member 5 Club
 $totalMembers = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'member'")->fetchColumn();
@@ -23,7 +23,7 @@ $stmtWay = $pdo->query("
     FROM order_items oi
     JOIN products p ON oi.product_id = p.id
     JOIN orders o ON oi.order_id = o.id
-    WHERE o.status != 'dibatalkan'
+    WHERE o.status NOT IN ('menunggu', 'dibatalkan')
     GROUP BY p.way
 ");
 foreach ($stmtWay->fetchAll(PDO::FETCH_ASSOC) as $row) {

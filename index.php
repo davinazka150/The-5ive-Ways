@@ -30,7 +30,6 @@ require 'includes/header.php';
                      <img src="assets/img/hero.jpg" alt="The 5ive Ways lookbook">
                     </div>
                 </div>
-            </div>
             <div>
                 <p>The 5ive Ways is a clothing label built around five ways of getting dressed: everyday, street, work, move and night. One catalog, every day covered.</p>
                 <a class="pill wh" href="catalog.php">Shop the catalog <i></i></a>

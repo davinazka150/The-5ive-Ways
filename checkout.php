@@ -36,7 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email   = trim($_POST['e'] ?? '');
     $phone   = trim($_POST['p'] ?? '');
     $addr    = trim($_POST['a'] ?? '') . ', ' . trim($_POST['c'] ?? '') . ' ' . trim($_POST['z'] ?? '');
-    $payment = $_POST['m'] ?? 'Bank transfer';
+    $allowedPayments = ['Bank transfer', 'E-wallet'];
+    $payment = in_array($_POST['m'] ?? '', $allowedPayments, true) ? $_POST['m'] : 'Bank transfer';
     if ($name === '' || $email === '' || $phone === '' || trim($_POST['a'] ?? '') === '') {
         $error = 'Semua data pengiriman wajib diisi.';
     } else {
@@ -122,7 +123,7 @@ require 'includes/header.php';
             <label>Postal code<input name="z" required inputmode="numeric" pattern="[0-9]{5}" title="5 digits" value="<?= $user ? htmlspecialchars($user['zip'] ?? '') : '' ?>"></label>
             <fieldset>
                 <legend>Payment</legend>
-                <?php foreach (['Bank transfer', 'E-wallet', 'Cash on delivery'] as $i => $m): ?>
+                <?php foreach (['Bank transfer', 'E-wallet'] as $i => $m): ?>
                     <label class="rad"><input type="radio" name="m" value="<?= $m ?>" <?= $i === 0 ? 'checked' : '' ?>><?= $m ?></label>
                 <?php endforeach; ?>
             </fieldset>

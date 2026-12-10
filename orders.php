@@ -30,7 +30,8 @@ $stages = [ ['Paid',       'Payment received'], ['Processing', 'Packing your ord
 $stageIndex = 0;
 if ($order) {
     $statusMap = [
-        'menunggu'   => 0,
+        'menunggu'   => -1,
+        'dibayar'    => 0,
         'paid'       => 0,
         'diproses'   => 1,
         'processing' => 1,
@@ -73,7 +74,13 @@ require 'includes/header.php';
                 <span class="badge"><?= htmlspecialchars($order['status']) ?></span>
             </div>
 
-            <div class="tl" role="list">
+            <?php if ($stLower === 'menunggu'): ?>
+                <p class="note">Waiting for payment. <a href="payment.php?code=<?= urlencode($order['order_code']) ?>&email=<?= urlencode($order['customer_email']) ?>" style="text-decoration:underline">Complete payment</a></p>
+            <?php elseif ($stLower === 'dibatalkan'): ?>
+                <p class="note">This order was cancelled.</p>
+            <?php endif; ?>
+
+            <div class="tl" role="list"<?= $stLower === 'dibatalkan' ? ' style="display:none"' : '' ?>>
                 <?php foreach ($stages as $i =>$st): ?>
                     <div class="st <?= $i <$stageIndex ? 'done' : ($i ===$stageIndex ? 'now' : '') ?>" role="listitem">
                         <i><?= $i <$stageIndex ? '✓' : '' ?></i>
