@@ -59,4 +59,3 @@ require 'includes/header.php';
     </div>
 </div>
 
-<?php require 'includes/footer.php'; ?>
