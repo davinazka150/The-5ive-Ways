@@ -2,8 +2,8 @@
 require 'config/db.php';
 $pageTitle = 'Home';
 
-// Ambil 4 featured pieces (id 1, 4, 5, 9 sesuai template HTML awal)
-$stmt = $pdo->query("SELECT * FROM products WHERE id IN (1, 4, 5, 9) ORDER BY FIELD(id, 1, 4, 5, 9)");
+// Ambil 4 featured pieces
+$stmt = $pdo->query("SELECT * FROM products WHERE status = 'aktif' ORDER BY id DESC LIMIT 4");
 $featured = $stmt->fetchAll();
 
 $ways = [
@@ -19,9 +19,6 @@ require 'includes/header.php';
 
 <div class="hf">
     <div class="hero wrap">
-        <svg class="arc" viewBox="0 0 700 700" fill="none" aria-hidden="true">
-            <path d="M-20 60C260 120 520 300 590 700" stroke="#7B3243" stroke-width="44"/>
-        </svg>
         <img class="star" src="assets/strokee.png" alt="" aria-hidden="true">
         <h1 class="big">
             <span><b style="padding-left:12vw">Five ways</b></span>
