@@ -19,26 +19,16 @@ require 'includes/header.php';
 
 <div class="hf">
     <div class="hero wrap">
-        <svg class="arc" viewBox="0 0 700 700" fill="none" aria-hidden="true">
-            <path d="M-20 60C260 120 520 300 590 700" stroke="#7B3243" stroke-width="44"/>
-        </svg>
-        <svg class="arc" viewBox="0 0 700 700" fill="none" aria-hidden="true">
-            <path d="M-20 60C260 120 520 300 590 700" stroke="#7B3243" stroke-width="44"/>
-        </svg>
-        <img class="star" src="assets/strokee.png" alt="" aria-hidden="true">
         <h1 class="big">
             <span><b style="padding-left:12vw">Five ways</b></span>
             <span><b>to wear it all</b></span>
         </h1>
         <div class="hero-row">
             <div>
-                <div class="art wide" style="--bg-c:#E9EEF0">
-                    <!-- Ganti dengan <img src="assets/img/hero.jpg"> jika sudah ada fotonya -->
                     <div class="art wide" style="--bg-c:#E9EEF0">
                      <img src="assets/img/hero.jpg" alt="The 5ive Ways lookbook">
                     </div>
                 </div>
-            </div>
             <div>
                 <p>The 5ive Ways is a clothing label built around five ways of getting dressed: everyday, street, work, move and night. One catalog, every day covered.</p>
                 <a class="pill wh" href="catalog.php">Shop the catalog <i></i></a>
