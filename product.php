@@ -12,38 +12,46 @@ if (!$p) {
 }
 
 $added = false;
+$errorMsg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $size = $_POST['size'] ?? 'M';
     if (!in_array($size, ['XS', 'S', 'M', 'L', 'XL'], true)) {
         $size = 'M';
     }
 
-    if (!isset($_SESSION['cart'])) {
-        $_SESSION['cart'] = [];
-    }
+    $stockCol = 'stock_' . strtolower($size);
+    $avail = (int)($p[$stockCol] ?? 0);
 
-    $found = false;
-    foreach ($_SESSION['cart'] as &$item) {
-        if ($item['id'] === $p['id'] && $item['size'] === $size) {
-            $item['qty']++;
-            $found = true;
-            break;
+    if ($avail <= 0) {
+        $errorMsg = "Maaf, stok ukuran $size sedang habis.";
+    } else {
+        if (!isset($_SESSION['cart'])) {
+            $_SESSION['cart'] = [];
         }
-    }
-    unset($item);
 
-    if (!$found) {
-        $_SESSION['cart'][] = [
-            'id'   => $p['id'],
-            'size' => $size,
-            'qty'  => 1
-        ];
+        $found = false;
+        foreach ($_SESSION['cart'] as &$item) {
+            if ($item['id'] === $p['id'] && $item['size'] === $size) {
+                $item['qty']++;
+                $found = true;
+                break;
+            }
+        }
+        unset($item);
+
+        if (!$found) {
+            $_SESSION['cart'][] = [
+                'id'   => $p['id'],
+                'size' => $size,
+                'qty'  => 1
+            ];
+        }
+        $added = true;
     }
-    $added = true;
 }
 
 // Ambil 4 produk terkait
-$relStmt = $pdo->prepare("SELECT * FROM products WHERE id != ? ORDER BY (way = ?) DESC, id ASC LIMIT 4");
+$relStmt = $pdo->prepare("SELECT * FROM products WHERE id != ? AND status = 'aktif' ORDER BY (way = ?) DESC, id ASC LIMIT 4");
 $relStmt->execute([$p['id'], $p['way']]);
 $related = $relStmt->fetchAll();
 
@@ -72,10 +80,19 @@ require 'includes/header.php';
                 <input type="hidden" name="size" id="selected-size" value="M">
                 <div class="cap">Size</div>
                 <div class="sizes" role="group" aria-label="Size">
-                    <?php foreach (['XS', 'S', 'M', 'L', 'XL'] as $s): ?>
-                        <button type="button" class="size-btn" data-size="<?= $s ?>" aria-pressed="<?= $s === 'M' ? 'true' : 'false' ?>"><?= $s ?></button>
+                    <?php foreach (['XS', 'S', 'M', 'L', 'XL'] as $s): 
+                        $stk = (int)($p['stock_' . strtolower($s)] ?? 0);
+                    ?>
+                        <button type="button" class="size-btn" data-size="<?= $s ?>" 
+                            aria-pressed="<?= $s === 'M' && $stk > 0 ? 'true' : 'false' ?>"
+                            <?= $stk <= 0 ? 'disabled style="opacity:0.35;cursor:not-allowed;text-decoration:line-through;" title="Stok habis"' : '' ?>>
+                            <?= $s ?>
+                        </button>
                     <?php endforeach; ?>
                 </div>
+                <?php if ($errorMsg): ?>
+                    <p class="err" style="margin:0 0 16px"><?= htmlspecialchars($errorMsg) ?></p>
+                <?php endif; ?>
                 <button class="pill bk" type="submit">Add to cart <i></i></button>
                 <?php if ($added): ?>
                     <span role="status" style="margin-left:20px">Added · <a href="cart.php" style="text-decoration:underline">View cart</a></span>

@@ -30,7 +30,7 @@ if (isset($_GET['delete'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_product'])) {
     $id          = (int)($_POST['id'] ?? 0);
     $name        = trim($_POST['name'] ?? '');
-    $way         = $_POST['way'] ?? 'Everyday';
+    $way         = strtolower($_POST['way'] ?? 'everyday');
     $price       = (int)($_POST['price'] ?? 0);
     $description = trim($_POST['description'] ?? '');
     $status      = $_POST['status'] ?? 'aktif';
@@ -97,12 +97,12 @@ if ($action === 'edit' && $editId > 0) {
 }
 
 // Filter & List Produk
-$wayFilter = $_GET['way'] ?? 'semua';
+$wayFilter = strtolower($_GET['way'] ?? 'semua');
 $ways = ['Everyday', 'Street', 'Work', 'Move', 'Night'];
 
 $sql = "SELECT * FROM products";
 $params = [];
-if ($wayFilter !== 'semua' && in_array($wayFilter, $ways, true)) {
+if ($wayFilter !== 'semua' && in_array($wayFilter, array_map('strtolower', $ways), true)) {
     $sql .= " WHERE way = ?";
     $params[] = $wayFilter;
 }
@@ -187,7 +187,7 @@ $products = $stmtList->fetchAll(PDO::FETCH_ASSOC);
                         <label>Kategori (Way)</label>
                         <select name="way">
                             <?php foreach ($ways as $w): ?>
-                                <option value="<?= $w ?>" <?= ($editData['way'] ?? '') === $w ? 'selected' : '' ?>><?= $w ?></option>
+                                <option value="<?= strtolower($w) ?>" <?= strtolower($editData['way'] ?? '') === strtolower($w) ? 'selected' : '' ?>><?= $w ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -266,7 +266,7 @@ $products = $stmtList->fetchAll(PDO::FETCH_ASSOC);
             <div class="tabs" style="display:flex; gap:8px; flex-wrap:wrap;">
                 <a href="products.php?way=semua" class="tab-pill <?= $wayFilter === 'semua' ? 'active' : '' ?>">Semua</a>
                 <?php foreach ($ways as $w): ?>
-                    <a href="products.php?way=<?= $w ?>" class="tab-pill <?= $wayFilter === $w ? 'active' : '' ?>"><?= $w ?></a>
+                    <a href="products.php?way=<?= $w ?>" class="tab-pill <?= $wayFilter === strtolower($w) ? 'active' : '' ?>"><?= $w ?></a>
                 <?php endforeach; ?>
             </div>
         </div>

@@ -13,7 +13,7 @@ $successMsg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     $id = (int)$_POST['order_id'];
     $newStatus = $_POST['status'] ?? 'menunggu';
-    $allowed = ['menunggu', 'diproses', 'dikirim', 'selesai', 'dibatalkan'];
+    $allowed = ['menunggu', 'dibayar', 'diproses', 'dikirim', 'selesai', 'dibatalkan'];
 
     if (in_array($newStatus, $allowed, true)) {
         $stmt = $pdo->prepare("UPDATE orders SET status = ? WHERE id = ?");
@@ -28,7 +28,10 @@ $orderDetail = null;
 $orderItems = [];
 if ($orderId > 0) {
     $stmt = $pdo->prepare("
-        SELECT o.*, u.name AS customer_name, u.email AS customer_email, u.phone AS customer_phone
+        SELECT o.*, 
+            COALESCE(o.customer_name, u.name) AS customer_name, 
+            COALESCE(o.customer_email, u.email) AS customer_email, 
+            COALESCE(o.customer_phone, u.phone) AS customer_phone
         FROM orders o
         LEFT JOIN users u ON o.user_id = u.id
         WHERE o.id = ?
@@ -57,6 +60,7 @@ $search = trim($_GET['q'] ?? '');
 $counts = [
     'semua' => $pdo->query("SELECT COUNT(*) FROM orders")->fetchColumn(),
     'menunggu' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'menunggu'")->fetchColumn(),
+    'dibayar' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'dibayar'")->fetchColumn(),
     'diproses' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'diproses'")->fetchColumn(),
     'dikirim' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'dikirim'")->fetchColumn(),
     'selesai' => $pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'selesai'")->fetchColumn(),
@@ -72,7 +76,7 @@ if ($statusFilter !== 'semua' && isset($counts[$statusFilter])) {
 }
 
 if ($search !== '') {
-    $where[] = "(o.order_code LIKE ? OR u.name LIKE ? OR u.email LIKE ?)";
+    $where[] = "(o.order_code LIKE ? OR COALESCE(o.customer_name, u.name) LIKE ? OR COALESCE(o.customer_email, u.email) LIKE ?)";
     $like = "%$search%";
     $params[] = $like;
     $params[] = $like;
@@ -80,7 +84,9 @@ if ($search !== '') {
 }
 
 $sql = "
-    SELECT o.*, u.name AS customer_name, u.email AS customer_email
+    SELECT o.*, 
+       COALESCE(o.customer_name, u.name) AS customer_name, 
+       COALESCE(o.customer_email, u.email) AS customer_email
     FROM orders o
     LEFT JOIN users u ON o.user_id = u.id
 ";
@@ -176,6 +182,7 @@ $orders = $stmtList->fetchAll(PDO::FETCH_ASSOC);
                 </table>
                 <div style="text-align:right; padding-top:16px; font-size:18px; font-weight:600;">
                     Total: <?= rupiah($orderDetail['total']) ?>
+                    <div style="font-size:13px; font-weight:400; color:var(--muted); margin-top:6px;">Pembayaran: <?= htmlspecialchars($orderDetail['payment_method'] ?? '-') ?></div>
                 </div>
             </div>
 
@@ -185,9 +192,9 @@ $orders = $stmtList->fetchAll(PDO::FETCH_ASSOC);
                     <p style="margin:0 0 6px;"><strong><?= htmlspecialchars($orderDetail['customer_name'] ?? 'Guest') ?></strong></p>
                     <p style="margin:0 0 6px; color:var(--muted); font-size:14px;"><?= htmlspecialchars($orderDetail['customer_email'] ?? '-') ?></p>
                     <p style="margin:0 0 12px; color:var(--muted); font-size:14px;"><?= htmlspecialchars($orderDetail['customer_phone'] ?? '-') ?></p>
-                    <?php if (!empty($orderDetail['shipping_address'])): ?>
+                    <?php if (!empty($orderDetail['address'])): ?>
                         <div style="font-size:13px; color:#444; background:#FAF7F0; padding:12px; border-radius:12px;">
-                            <?= nl2br(htmlspecialchars($orderDetail['shipping_address'])) ?>
+                            <?= nl2br(htmlspecialchars($orderDetail['address'])) ?>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -198,7 +205,7 @@ $orders = $stmtList->fetchAll(PDO::FETCH_ASSOC);
                     <form method="POST" class="status-form">
                         <input type="hidden" name="order_id" value="<?= (int)$orderDetail['id'] ?>">
                         <select name="status">
-                            <?php foreach (['menunggu', 'diproses', 'dikirim', 'selesai', 'dibatalkan'] as $st): ?>
+                            <?php foreach (['menunggu', 'dibayar', 'diproses', 'dikirim', 'selesai', 'dibatalkan'] as $st): ?>
                                 <option value="<?= $st ?>" <?= $orderDetail['status'] === $st ? 'selected' : '' ?>><?= ucfirst($st) ?></option>
                             <?php endforeach; ?>
                         </select>

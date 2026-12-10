@@ -2,14 +2,14 @@
 require_once 'auth.php';
 require_once '../config/db.php'; // Sesuaikan dengan path file koneksi PDO kamu
 
-// 1. Total Pendapatan (dari pesanan yang tidak dibatalkan)
-$totalRevenue = $pdo->query("SELECT COALESCE(SUM(total), 0) FROM orders WHERE status != 'dibatalkan'")->fetchColumn();
+// 1. Total Pendapatan (hanya pesanan yang sudah dibayar)
+$totalRevenue = $pdo->query("SELECT COALESCE(SUM(total), 0) FROM orders WHERE status NOT IN ('menunggu', 'dibatalkan')")->fetchColumn();
 
 // 2. Total Pesanan
 $totalOrders = $pdo->query("SELECT COUNT(*) FROM orders")->fetchColumn();
 
-// 3. Perlu Tindakan (menunggu atau diproses)
-$needAction = $pdo->query("SELECT COUNT(*) FROM orders WHERE status IN ('menunggu', 'diproses')")->fetchColumn();
+// 3. Perlu Tindakan (sudah dibayar atau sedang diproses)
+$needAction = $pdo->query("SELECT COUNT(*) FROM orders WHERE status IN ('dibayar', 'diproses')")->fetchColumn();
 
 // 4. Total Member 5 Club
 $totalMembers = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'member'")->fetchColumn();
@@ -23,12 +23,13 @@ $stmtWay = $pdo->query("
     FROM order_items oi
     JOIN products p ON oi.product_id = p.id
     JOIN orders o ON oi.order_id = o.id
-    WHERE o.status != 'dibatalkan'
+    WHERE o.status NOT IN ('menunggu', 'dibatalkan')
     GROUP BY p.way
 ");
 foreach ($stmtWay->fetchAll(PDO::FETCH_ASSOC) as $row) {
-    if (isset($waySales[$row['way']])) {
-        $waySales[$row['way']] = (float)$row['total_way'];
+    $wayKey = ucfirst(strtolower(trim($row['way'])));
+    if (isset($waySales[$wayKey])) {
+        $waySales[$wayKey] = (float)$row['total_way'];
     }
 }
 $maxWaySale = max($waySales) ?: 1;
@@ -45,11 +46,13 @@ $topProducts = $pdo->query("
 
 // 7. 5 Pesanan Terbaru
 $recentOrders = $pdo->query("
-    SELECT o.id, o.order_code, o.created_at, o.total, o.status, u.name AS customer_name, u.email AS customer_email
+    SELECT o.id, o.order_code, o.created_at, o.total, o.status, 
+       COALESCE(o.customer_name, u.name) AS customer_name, 
+       COALESCE(o.customer_email, u.email) AS customer_email
     FROM orders o
     LEFT JOIN users u ON o.user_id = u.id
     ORDER BY o.created_at DESC
-    LIMIT 5
+     LIMIT 5
 ")->fetchAll(PDO::FETCH_ASSOC);
 
 function rupiah($angka) {
