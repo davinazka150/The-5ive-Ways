@@ -16,7 +16,7 @@ $user = $_SESSION['user'] ?? null;
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="<?= isset($isSky) && $isSky ? 'sky' : '' ?>">
+<body class="<?= trim((!empty($isSky) ? 'sky ' : '') . ($bodyClass ?? '')) ?>">
 <header>
     <a class="logo" id="logo" href="index.php" aria-label="The 5ive Ways, home">
         <img src="assets/5-WAY.png" alt="The 5ive Ways">

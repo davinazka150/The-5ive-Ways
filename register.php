@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $chk = $pdo->prepare("SELECT id FROM users WHERE email = ?");
         $chk->execute([$email]);
         if ($chk->fetch()) {
-            $error = 'This email is already registered. Try signing in.';
+            $error = 'This email is already registered. Try login.';
         } else {
             $hash = password_hash($pass, PASSWORD_DEFAULT);
             $ins = $pdo->prepare("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)");
@@ -44,16 +44,24 @@ require 'includes/header.php';
 ?>
 
 <div class="page wrap" style="padding-bottom:110px">
-    <h1 class="big">Join 5 Club</h1>
-    <form class="af" method="POST" action="register.php" novalidate>
-        <label>Name<input required name="n" autocomplete="name" value="<?= htmlspecialchars($_POST['n'] ?? '') ?>"></label>
-        <label>Email<input type="email" name="e" required autocomplete="email" value="<?= htmlspecialchars($_POST['e'] ?? '') ?>"></label>
-        <label>Password<input type="password" name="p" required minlength="8" autocomplete="new-password"></label>
-        <label>Confirm password<input type="password" name="c" required autocomplete="new-password"></label>
-        <div class="err" role="alert"><?= htmlspecialchars($error) ?></div>
-        <button class="pill bk" type="submit">Create account <i></i></button>
-        <p class="cap" style="color:#555;margin:0">Already a member? <a href="login.php" style="text-decoration:underline">Sign in</a>. Checkout works without an account.</p>
-    </form>
+    <div class="grid2 auth-grid">
+        <div>
+            <h1 class="big">Sign In</h1>
+            <form class="af" method="POST" action="register.php" novalidate>
+                <label>Name<input required name="n" autocomplete="name" value="<?= htmlspecialchars($_POST['n'] ?? '') ?>"></label>
+                <label>Email<input type="email" name="e" required autocomplete="email" value="<?= htmlspecialchars($_POST['e'] ?? '') ?>"></label>
+                <label>Password<input type="password" name="p" required minlength="8" autocomplete="new-password"></label>
+                <label>Confirm password<input type="password" name="c" required autocomplete="new-password"></label>
+                <div class="err" role="alert"><?= htmlspecialchars($error) ?></div>
+                <button class="pill bk" type="submit">Create account <i></i></button>
+                <p class="cap" style="color:#555;margin:0">Already a member? <a href="login.php" style="text-decoration:underline">login</a>. Checkout works without an account.</p>
+            </form>
+        </div>
+
+        <div class="art auth-art">
+            <img src="assets/img/hero.jpg" alt="The 5ive Ways">
+        </div>
+    </div>
 </div>
 
 <?php require 'includes/footer.php'; ?>

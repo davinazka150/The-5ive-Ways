@@ -1463,6 +1463,25 @@ body.sky header {
     top: 55.9%;
     width: 37%;
     translate: -50% -50%;
+    z-index: 0;
+}
+.meet .mc {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    translate: -50% -50%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+}
+
+.meet .mc h2 {
+    font-size: clamp(64px, 11.4vw, 200px);
+    color: #fff;
+    margin-top: 6px;
 }
 
 .meet .mc {
