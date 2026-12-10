@@ -1620,3 +1620,39 @@ body.sky header {
     width: 22px;
     height: 22px;
 }
+
+/* ===== CATALOG: grid 2 kolom + WebGL warp (aktif lewat body.gl-page) ===== */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px}
+.cgrid .art{aspect-ratio:1.55}
+@media(max-width:900px){.cgrid{gap:28px 16px}}
+
+/* tanpa hover di catalog */
+.gl-page .card .art{transition:none}
+.gl-page .card:hover .art{transform:none}
+
+/* canvas di BELAKANG konten: teks di atas gambar, footer, dan header tetap menutupi gambar */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.gl-page .art.gl-on{background:transparent}
+.gl-page .art.gl-on img{opacity:0}
+
+/* judul per huruf (dipotong per kata biar efek naik-turun rapi) */
+.tn{display:block}
+.tw{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:top;padding:.1em 0;margin:-.1em 0}
+.tc{display:inline-block}
+
+.auth-grid {
+    align-items: center;
+    gap: 64px;
+}
+
+.auth-art {
+    aspect-ratio: 4 / 5;
+    max-height: 75vh;
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .auth-art {
+        display: none;
+    }
+}
