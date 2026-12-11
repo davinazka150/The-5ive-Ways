@@ -37,7 +37,7 @@ require 'includes/header.php';
         <div>
             <h1 class="big">Login</h1>
 
-            <form class="af" method="POST" action="login.php" novalidate>
+            <form class="af" method="POST" action="login.php">
                 <label>
                     Email
                     <input

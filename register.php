@@ -57,7 +57,7 @@ require 'includes/header.php';
         <div>
             <h1 class="big">Sign In</h1>
 
-            <form class="af" method="POST" action="register.php" novalidate>
+            <form class="af" method="POST" action="register.php">
                 <label>
                     Name
                     <input
