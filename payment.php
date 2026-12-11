@@ -2,15 +2,11 @@
 require 'config/db.php';
 
 /*
- * Alur (sesuai activity diagram):
+ * Alur:
  * Checkout -> order dibuat (status "menunggu") -> Instruksi pembayaran
  * -> Customer melakukan pembayaran -> Bayar sukses?
  *      Ya    : terima hasil bayar -> update status pesanan -> tampilkan status pembayaran
  *      Tidak : tampilkan informasi bayar gagal
- *
- * Catatan: belum ada payment gateway sungguhan, jadi hasil pembayaran
- * disimulasikan lewat dua tombol (sukses / gagal).
- * Untuk produksi, ganti blok "terima hasil bayar" dengan callback/webhook gateway.
  */
 
 $code  = trim($_GET['code'] ?? $_POST['code'] ?? '');

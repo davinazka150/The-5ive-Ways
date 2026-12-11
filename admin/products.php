@@ -240,7 +240,7 @@ $products = $stmtList->fetchAll(PDO::FETCH_ASSOC);
                 </div>
 
                 <div class="field">
-                    <label>Foto Produk (Opsional jika tidak diganti)</label>
+                    <label>Foto Produk</label>
                     <input type="file" name="image_file" accept="image/*">
                     <?php if (!empty($editData['image'])): ?>
                         <div style="margin-top:8px; font-size:12px; color:var(--muted);">Saat ini: <?= htmlspecialchars($editData['image']) ?></div>
