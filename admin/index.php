@@ -1,6 +1,6 @@
 <?php
 require_once 'auth.php';
-require_once '../config/db.php'; // Sesuaikan dengan path file koneksi PDO kamu
+require_once '../config/db.php'; 
 
 // 1. Total Pendapatan (dari pesanan yang tidak dibatalkan)
 $totalRevenue = $pdo->query("SELECT COALESCE(SUM(total), 0) FROM orders WHERE status != 'dibatalkan'")->fetchColumn();

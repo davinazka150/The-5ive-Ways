@@ -1,6 +1,6 @@
 <?php
 require_once 'auth.php';
-require_once '../config/db.php'; // Sesuaikan dengan path file koneksi PDO kamu
+require_once '../config/db.php'; 
 
 function rupiah($angka) {
     return 'Rp ' . number_format((float)$angka, 0, ',', '.');

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../config/db.php'; // Sesuaikan dengan path file koneksi PDO kamu
+require_once '../config/db.php';
 
 if (!empty($_SESSION['admin_id'])) {
     header('Location: index.php');
